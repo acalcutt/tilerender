@@ -1,0 +1,85 @@
+{
+  "version": 8,
+  "name": "COLOR_RELIEF",
+  "center": [
+    -71.9265767,
+    42.378033
+  ],
+  "zoom": 6,
+  "bearing": 0,
+  "pitch": 0,
+  "sources": {
+    "gebco_dem": {
+      "type": "raster-dem",
+      "url": "pmtiles:///mnt/hd-16TB/store/generated/pmtiles/GEBCO_2025_TerrainRGB_z0-Z8_cubic_webp.pmtiles"
+    },
+    "osm_basemap": {
+      "type": "vector",
+      "url": "pmtiles:///mnt/hd-16TB/store/generated/pmtiles/osm_basemap_2024.pmtiles"
+    },
+    "jaxa_dem": {
+      "type": "raster-dem",
+      "url": "pmtiles:///mnt/hd-16TB/store/generated/pmtiles/JAXA_AW3D30_2025_TerrainRGB_z0-Z12_cubic_webp.pmtiles"
+    }
+  },
+  "glyphs": "https://tiles.wifidb.net/fonts/{fontstack}/{range}.pbf",
+  "layers": [
+    {
+      "id": "background",
+      "type": "background",
+      "paint": {
+        "background-color": "#b0d8ff"
+      }
+    },
+    {
+      "id": "bathymetry-color-relief",
+      "type": "color-relief",
+      "source": "gebco_dem",
+      "paint": {
+        "color-relief-opacity": 1,
+        "color-relief-color": [
+          "interpolate",
+          ["linear"],
+          ["elevation"],
+          -9500, "#1a3c5a",
+          -4000, "#2a557a",
+          -500,  "#8abdf2",
+          -1,    "#b0d8ff",
+          0,     "rgba(0,0,0,0)"
+        ]
+      }
+    },
+    {
+      "id": "land-vector",
+      "type": "fill",
+      "source": "osm_basemap",
+      "source-layer": "land",
+      "layout": {
+        "visibility": "visible"
+      },
+      "paint": {
+        "fill-color": "#d0e0c0"
+      }
+    },
+    {
+      "id": "land-color-relief",
+      "type": "color-relief",
+      "source": "jaxa_dem",
+      "paint": {
+        "color-relief-opacity": 1,
+        "color-relief-color": [
+          "interpolate",
+          ["linear"],
+          ["elevation"],
+          0,    "rgba(0,0,0,0)",
+          0.1,  "#d0e0c0",
+          500,  "#c8d4a8",
+          1000, "#e8d8b0",
+          2000, "#e0c898",
+          2500, "#f5f5dc",
+          4000, "#ffffff"
+        ]
+      }
+    }
+  ]
+}
