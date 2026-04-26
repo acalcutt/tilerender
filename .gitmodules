@@ -1,3 +1,4 @@
 [submodule "maplibre-native"]
 	path = maplibre-native
-	url = https://github.com/tdcosta100/maplibre-native.git
+	url = https://github.com/maplibre/maplibre-native.git
+	branch = main
